@@ -1,6 +1,12 @@
 package org.firstinspires.ftc.teamcode;
 
 
+
+
+
+
+
+
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -10,8 +16,14 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.ServoImplEx;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+
+
+
 @Autonomous(name="8898 First Shooter Auto", group="Robot")
 public class FirstShooterAuto8898 extends LinearOpMode {
+
+
+
 
     // Declare motors and servo
     private DcMotor leftFront  = null;
@@ -24,17 +36,38 @@ public class FirstShooterAuto8898 extends LinearOpMode {
     private DcMotorEx feeder = null;
     private ServoImplEx intakeBar;
 
+
+
+
     public double outakeSetRPM = 0.0;
     public double outake2SetRPM = 0.0;
 
 
+
+
+
+
+
+
     private ElapsedTime runtime = new ElapsedTime();
+
+
+
+
+
+
 
 
     final double P = 65.0;
     final double I = 1.5;
     final double D = 1.5;
     final double F = 8.0;
+
+
+
+
+
+
 
 
     // --- Constants (tune for your robot) ---
@@ -49,8 +82,23 @@ public class FirstShooterAuto8898 extends LinearOpMode {
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
     @Override
     public void runOpMode() {
+
+
+
 
         // Name strings must match up with the config on the Robot Controller
         // app.
@@ -59,12 +107,27 @@ public class FirstShooterAuto8898 extends LinearOpMode {
         rightFront    = hardwareMap.get(DcMotor.class, "rightFront");
         rightBack   = hardwareMap.get(DcMotor.class, "rightBack");
 
+
+
+
         intake  = hardwareMap.get(DcMotor.class, "intake");
         feeder = hardwareMap.get(DcMotorEx.class, "feeder");
         outake  = hardwareMap.get(DcMotorEx.class, "outake");
         outake2  = hardwareMap.get(DcMotorEx.class, "outake2");
 
+
+
+
         intakeBar   = hardwareMap.get(ServoImplEx.class, "intakeBar");
+
+
+
+
+
+
+
+
+
 
 
 
@@ -74,17 +137,32 @@ public class FirstShooterAuto8898 extends LinearOpMode {
         rightFront.setDirection(DcMotor.Direction.REVERSE);
         rightBack.setDirection(DcMotor.Direction.REVERSE);
 
+
+
+
         intake.setDirection(DcMotor.Direction.REVERSE);
 
+
+
+
         feeder.setDirection(DcMotor.Direction.FORWARD);
+
+
+
 
         outake.setDirection(DcMotorEx.Direction.REVERSE);
         outake.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
         outake.setVelocityPIDFCoefficients(P,I,D,F);
 
+
+
+
         outake2.setDirection(DcMotorEx.Direction.FORWARD);
         outake2.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
         outake2.setVelocityPIDFCoefficients(P,I,D,F);
+
+
+
 
         // --- Encoder Reset ---
         leftFront.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
@@ -92,16 +170,28 @@ public class FirstShooterAuto8898 extends LinearOpMode {
         rightFront.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         rightBack.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
 
+
+
+
         leftFront.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         leftBack.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         rightFront.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         rightBack.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
+
+
+
         outake.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         outake2.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
+
+
+
         telemetry.addLine("Encoders Reset. Ready to start.");
         telemetry.update();
+
+
+
 
         leftFront.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         leftBack.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
@@ -109,10 +199,25 @@ public class FirstShooterAuto8898 extends LinearOpMode {
         rightBack.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
 
+
+
+
+
+
+
         waitForStart();
+
+
+
 
         // --- Step 1: Drive forward slightly
         encoderDrive(DRIVE_SPEED, 12, 12, 12, 12, 5.0);  //front of the robot is facing the field wall
+
+
+
+
+
+
 
 
         // --- Step 2: Drop the Intake
@@ -120,6 +225,12 @@ public class FirstShooterAuto8898 extends LinearOpMode {
         intakeBar.setPosition(0.45);
         sleep(500);
         intakeBar.setPwmDisable();
+
+
+
+
+
+
 
 
         // --- Step 3: Spin shooter motors and launch pollen ---
@@ -130,15 +241,18 @@ public class FirstShooterAuto8898 extends LinearOpMode {
         while (outake.getVelocity() < (outakeSetRPM*28.0/60.0)) {
             //wait for shooter to spin up
         }
-        
+
+
         intakeBar.setPwmEnable();
         intakeBar.setPosition(0.45);
         sleep(500);
         intake.setPower(1.0);
         feeder.setPower(1.0);
-        
+
+
         sleep(1500);  //delay 1,500 milliseconds
-        
+
+
         outake.setVelocity(0.0);
         outake2.setVelocity(0.0);
         intake.setPower(0.0);
@@ -146,16 +260,49 @@ public class FirstShooterAuto8898 extends LinearOpMode {
         intakeBar.setPwmDisable();
 
 
+
+
+
+
+
+
         // --- Step 4: Drive diagonal 72 inches ---
-        encoderDrive(DRIVE_SPEED, -8, 72, 72, -8, 5.0);  //front of the robot is facing the field wall
+        encoderDrive(DRIVE_SPEED, -8, 72, 72, -8, 3.0);  //front of the robot is facing the field wall
 
 
-        // --- Step 5:  Drive forward 60 inches ---
-        encoderDrive(DRIVE_SPEED, 60, 60, 60, 60, 5.0);  //front of the robot is facing the field wall
+
+
+
+
+
+
+        // --- Step 5:  Drive forward 47 inches ---
+        encoderDrive(DRIVE_SPEED, 47, 47, 47, 47, 3.0);  //front of the robot is facing the field wall
+
+
+
+
+
+
 
 
         // --- Step 6: Strafe into parking spot ---
-        encoderDrive(DRIVE_SPEED, -30, 30, 30, -30, 5.0);  //front of the robot is facing the field wall
+        encoderDrive(DRIVE_SPEED, -30, 30, 30, -30, 3.0);  //front of the robot is facing the field wall
+
+
+
+
+        // --- Step 7:  Drive forward 13 inches ---
+        encoderDrive(DRIVE_SPEED, 13, 13, 13, 13, 3.0);  //front of the robot is facing the field wall
+
+
+
+
+
+
+
+
+
 
 
 
@@ -164,13 +311,22 @@ public class FirstShooterAuto8898 extends LinearOpMode {
         sleep(1000);
     }
 
+
+
+
     // --- Helper Method for Encoder Drive ---
     public void encoderDrive(double speed,
                              double flInches, double frInches,
                              double blInches, double brInches,
                              double timeoutS) {
 
+
+
+
         int newFLTarget, newFRTarget, newBLTarget, newBRTarget;
+
+
+
 
         // Calculate new target positions
         newFLTarget = leftFront.getCurrentPosition() + (int)(flInches * COUNTS_PER_INCH);
@@ -178,17 +334,26 @@ public class FirstShooterAuto8898 extends LinearOpMode {
         newBLTarget = leftBack.getCurrentPosition() + (int)(blInches * COUNTS_PER_INCH);
         newBRTarget = rightBack.getCurrentPosition() + (int)(brInches * COUNTS_PER_INCH);
 
+
+
+
         // Set new target positions
         leftFront.setTargetPosition(newFLTarget);
         rightFront.setTargetPosition(newFRTarget);
         leftBack.setTargetPosition(newBLTarget);
         rightBack.setTargetPosition(newBRTarget);
 
+
+
+
         // Switch to RUN_TO_POSITION mode
         leftFront.setMode(DcMotor.RunMode.RUN_TO_POSITION);
         rightFront.setMode(DcMotor.RunMode.RUN_TO_POSITION);
         leftBack.setMode(DcMotor.RunMode.RUN_TO_POSITION);
         rightBack.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+
+
+
 
         // Start moving
         runtime.reset();
@@ -197,10 +362,16 @@ public class FirstShooterAuto8898 extends LinearOpMode {
         leftBack.setPower(Math.abs(speed));
         rightBack.setPower(Math.abs(speed));
 
+
+
+
         while (opModeIsActive() &&
                 (runtime.seconds() < timeoutS) &&
                 (leftFront.isBusy() || rightFront.isBusy() ||
                         leftBack.isBusy() || rightBack.isBusy())) {
+
+
+
 
             telemetry.addData("Running to", "%7d :%7d :%7d :%7d",
                     newFLTarget, newFRTarget, newBLTarget, newBRTarget);
@@ -212,8 +383,14 @@ public class FirstShooterAuto8898 extends LinearOpMode {
             telemetry.update();
         }
 
+
+
+
         // Stop motors
         stopDrive();
+
+
+
 
         // Return to normal encoder mode
         leftFront.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
@@ -221,8 +398,14 @@ public class FirstShooterAuto8898 extends LinearOpMode {
         leftBack.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         rightBack.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
+
+
+
         sleep(250);
     }
+
+
+
 
     private void stopDrive() {
         leftFront.setPower(0);
@@ -231,4 +414,10 @@ public class FirstShooterAuto8898 extends LinearOpMode {
         rightBack.setPower(0);
     }
 }
+
+
+
+
+
+
 
